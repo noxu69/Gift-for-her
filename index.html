@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Surprise for Ritija 💖</title>
+
 <style>
 body {
   margin:0;
@@ -16,6 +17,7 @@ body {
   overflow:hidden;
 }
 
+/* main box */
 .box {
   background: rgba(0,0,0,0.4);
   padding:25px;
@@ -27,6 +29,7 @@ body {
   z-index:2;
 }
 
+/* inputs & buttons */
 input, button {
   padding:10px;
   border-radius:20px;
@@ -49,7 +52,7 @@ button {
 
 .hidden { display:none; }
 
-/* shake */
+/* shake animation */
 .shake { animation: shake 0.3s; }
 @keyframes shake {
   0%{transform:translateX(0);}
@@ -59,7 +62,7 @@ button {
   100%{transform:translateX(0);}
 }
 
-/* glow gift */
+/* gift glow */
 #gift {
   background:white;
   color:black;
@@ -68,11 +71,13 @@ button {
   margin-top:15px;
   animation: glow 2s infinite alternate;
 }
+
 @keyframes glow {
   from {box-shadow:0 0 5px #ff4da6;}
   to {box-shadow:0 0 25px #ff99cc;}
 }
 
+/* text glow */
 #codeText {
   font-size:20px;
   color:#ff2f92;
@@ -86,6 +91,7 @@ button {
   font-size:20px;
   animation: float 6s linear infinite;
 }
+
 @keyframes float {
   from {transform: translateY(0); opacity:1;}
   to {transform: translateY(-100vh); opacity:0;}
@@ -97,6 +103,7 @@ button {
   font-size:12px;
   animation: sparkle 3s linear infinite;
 }
+
 @keyframes sparkle {
   from {transform:translateY(0); opacity:1;}
   to {transform:translateY(-100vh); opacity:0;}
@@ -110,6 +117,7 @@ button {
   border-radius:50%;
   animation: explode 1s ease-out forwards;
 }
+
 @keyframes explode {
   from {transform:scale(1); opacity:1;}
   to {transform:scale(30); opacity:0;}
@@ -178,8 +186,6 @@ button {
   <div id="gift">
     🎮 Your Gift Code:<br><br>
     <b id="codeText">Check your DM for the gift code 💌</b>
-    <button onclick="copyCode()">Copy Code 📋</button><br><br>
-    <button onclick="goRedeem()">Go to Redeem Website 🎮</button>
   </div>
 
   <p>I love you Ritija 💗 Always yours 💕</p>
@@ -273,15 +279,6 @@ function fireworks(){
     document.body.appendChild(f);
     setTimeout(()=>f.remove(),1000);
   }
-}
-
-function copyCode(){
-  navigator.clipboard.writeText(codeText.innerText);
-  alert("Gift code copied 💝");
-}
-
-function goRedeem(){
-  window.open("https://www.roblox.com/redeem","_blank");
 }
 </script>
 
