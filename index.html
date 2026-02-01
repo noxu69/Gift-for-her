@@ -16,6 +16,7 @@ body {
   overflow:hidden;
 }
 
+/* box */
 .box {
   background: rgba(0,0,0,0.4);
   padding:25px;
@@ -27,6 +28,7 @@ body {
   z-index:2;
 }
 
+/* inputs & buttons */
 input, button {
   padding:10px;
   border-radius:20px;
@@ -45,22 +47,38 @@ button:hover {
   background:#ff8cc6;
 }
 
-.hidden {
-  display:none;
-}
+.hidden { display:none; }
 
+/* gift box glow */
 #gift {
   background:white;
   color:black;
   padding:15px;
   border-radius:15px;
   margin-top:15px;
+  animation: glow 2s infinite alternate;
 }
 
+@keyframes glow {
+  from {
+    box-shadow: 0 0 5px #ff4da6, 0 0 10px #ff4da6;
+  }
+  to {
+    box-shadow: 0 0 20px #ff99cc, 0 0 40px #ff99cc;
+  }
+}
+
+/* code glow */
+#codeText {
+  font-size:20px;
+  color:#ff2f92;
+  text-shadow: 0 0 5px #ff99cc, 0 0 10px #ff4da6;
+}
+
+/* hearts */
 .heart {
   position:absolute;
   bottom:-20px;
-  color:#ff4d88;
   font-size:20px;
   animation: float 6s linear infinite;
 }
@@ -68,6 +86,20 @@ button:hover {
 @keyframes float {
   0% {transform: translateY(0); opacity:1;}
   100% {transform: translateY(-100vh); opacity:0;}
+}
+
+/* fireworks */
+.firework {
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  from {transform:scale(1); opacity:1;}
+  to {transform:scale(30); opacity:0;}
 }
 
 @keyframes fade {
@@ -115,24 +147,29 @@ button:hover {
 
 <div class="box hidden" id="surprise">
   <h2>Surprise for Ritija 🎁</h2>
+
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Roblox_Logo_2022.svg" width="120"><br><br>
+
   <p>Ritija, here is your 400 Robux Gift Card 💝</p>
 
   <div id="gift">
     🎮 Your Gift Code:<br><br>
-    <b>XXXX-XXXX-XXXX</b>
+    <b id="codeText">XXXX-XXXX-XXXX</b><br><br>
+    <button onclick="copyCode()">Copy Code 📋</button>
   </div>
 
   <p style="margin-top:10px;">I love you Ritija 💗 Always yours 💕</p>
+  <h3>From Prinsu ❤️</h3>
 </div>
 
 <script>
 function check1() {
-  let p = document.getElementById("pass1").value;
+  let p = pass1.value;
   if (p === "ritija") {
     login1.classList.add("hidden");
     page1.classList.remove("hidden");
-    typeText("text1", 
-    "Ritija, you are the most special person in my life. Every time I think about you, I smile. This website is only for you because you mean everything to me 💕");
+    typeText("text1",
+"Ritija, I love you so much more than words can ever explain. You are not just my favorite person, you are my happiness, my smile, and my peace. Every day when I think about you, my heart feels lighter and my world feels brighter. You make even the smallest moments special just by being in my life. Ritija, you mean everything to me and I am so thankful for you. I promise to always care for you, support you, and stand by you no matter what happens. You are the reason I believe in love and the reason I try to be better every day. This little surprise is just a small way to show how much you mean to me, but my feelings for you are much bigger than this gift. Ritija, you are my favorite thought in the morning and my last thought at night. I love you so much, today, tomorrow, and always 💖✨");
   } else {
     wrong1.innerText = "Wrong password 😢 Try again Ritija";
   }
@@ -141,8 +178,8 @@ function check1() {
 function next1() {
   page1.classList.add("hidden");
   page2.classList.remove("hidden");
-  typeText("text2", 
-  "Ritija, thank you for always making my days brighter. You are my favorite person and always will be 💖 I made this surprise only for you 🥰");
+  typeText("text2",
+"Ritija, thank you for always making my days brighter. You are my favorite person and always will be 💖 I made this surprise only for you 🥰");
 }
 
 function next2() {
@@ -151,10 +188,11 @@ function next2() {
 }
 
 function check2() {
-  let p = document.getElementById("pass2").value;
+  let p = pass2.value;
   if (p === "prinsu") {
     login2.classList.add("hidden");
     surprise.classList.remove("hidden");
+    fireworks();
   } else {
     wrong2.innerText = "Wrong password 😢 Try again Ritija";
   }
@@ -167,18 +205,38 @@ function typeText(id, text) {
     document.getElementById(id).innerHTML += text.charAt(i);
     i++;
     if (i >= text.length) clearInterval(interval);
-  }, 40);
+  }, 35);
 }
 
-// hearts
+/* hearts */
 setInterval(() => {
   let heart = document.createElement("div");
   heart.className = "heart";
   heart.innerHTML = "💖";
-  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.left = Math.random()*100 + "vw";
   document.body.appendChild(heart);
-  setTimeout(() => heart.remove(), 6000);
-}, 500);
+  setTimeout(()=>heart.remove(),6000);
+},500);
+
+/* fireworks */
+function fireworks() {
+  for(let i=0;i<20;i++){
+    let f = document.createElement("div");
+    f.className = "firework";
+    f.style.left = Math.random()*100 + "vw";
+    f.style.top = Math.random()*100 + "vh";
+    f.style.background = "yellow";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+
+/* copy code */
+function copyCode() {
+  let text = document.getElementById("codeText").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Gift code copied 💝");
+}
 </script>
 
 </body>
