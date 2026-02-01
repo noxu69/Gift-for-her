@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Surprise for Ritija 💖</title>
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff5fa2,#ff9ad5);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  overflow:hidden;
+}
+
+.box {
+  background: rgba(0,0,0,0.4);
+  padding:25px;
+  border-radius:20px;
+  width:320px;
+  text-align:center;
+  animation: fade 1.5s;
+  position:relative;
+  z-index:2;
+}
+
+input, button {
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  margin-top:10px;
+  width:80%;
+}
+
+button {
+  background:#ffb6d9;
+  cursor:pointer;
+  font-size:16px;
+}
+
+button:hover {
+  background:#ff8cc6;
+}
+
+.hidden {
+  display:none;
+}
+
+#gift {
+  background:white;
+  color:black;
+  padding:15px;
+  border-radius:15px;
+  margin-top:15px;
+}
+
+.heart {
+  position:absolute;
+  bottom:-20px;
+  color:#ff4d88;
+  font-size:20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0); opacity:1;}
+  100% {transform: translateY(-100vh); opacity:0;}
+}
+
+@keyframes fade {
+  from {opacity:0; transform:scale(0.8);}
+  to {opacity:1; transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<div class="box" id="login1">
+  <h2>Hey Ritija 💖</h2>
+  <p>Password hint: <b>my fav person</b></p>
+  <input type="password" id="pass1" placeholder="Enter password">
+  <br>
+  <button onclick="check1()">Next ➡️</button>
+  <p id="wrong1"></p>
+</div>
+
+<div class="box hidden" id="page1">
+  <h2>Dear Ritija 💗</h2>
+  <p id="text1"></p>
+  <button onclick="next1()">Next ➡️</button>
+</div>
+
+<div class="box hidden" id="page2">
+  <h2>Ritija 💞</h2>
+  <p id="text2"></p>
+  <button onclick="next2()">Next ➡️</button>
+</div>
+
+<div class="box hidden" id="login2">
+  <h2>One More Lock Ritija 🔐</h2>
+  <p>Password hint: <b>ritija's goodboy</b></p>
+  <input type="password" id="pass2" placeholder="Enter password">
+  <br>
+  <button onclick="check2()">Unlock Surprise 🎁</button>
+  <p id="wrong2"></p>
+</div>
+
+<div class="box hidden" id="surprise">
+  <h2>Surprise for Ritija 🎁</h2>
+  <p>Ritija, here is your 400 Robux Gift Card 💝</p>
+
+  <div id="gift">
+    🎮 Your Gift Code:<br><br>
+    <b>XXXX-XXXX-XXXX</b>
+  </div>
+
+  <p style="margin-top:10px;">I love you Ritija 💗 Always yours 💕</p>
+</div>
+
+<script>
+function check1() {
+  let p = document.getElementById("pass1").value;
+  if (p === "ritija") {
+    login1.classList.add("hidden");
+    page1.classList.remove("hidden");
+    typeText("text1", 
+    "Ritija, you are the most special person in my life. Every time I think about you, I smile. This website is only for you because you mean everything to me 💕");
+  } else {
+    wrong1.innerText = "Wrong password 😢 Try again Ritija";
+  }
+}
+
+function next1() {
+  page1.classList.add("hidden");
+  page2.classList.remove("hidden");
+  typeText("text2", 
+  "Ritija, thank you for always making my days brighter. You are my favorite person and always will be 💖 I made this surprise only for you 🥰");
+}
+
+function next2() {
+  page2.classList.add("hidden");
+  login2.classList.remove("hidden");
+}
+
+function check2() {
+  let p = document.getElementById("pass2").value;
+  if (p === "prinsu") {
+    login2.classList.add("hidden");
+    surprise.classList.remove("hidden");
+  } else {
+    wrong2.innerText = "Wrong password 😢 Try again Ritija";
+  }
+}
+
+function typeText(id, text) {
+  let i = 0;
+  document.getElementById(id).innerHTML = "";
+  let interval = setInterval(() => {
+    document.getElementById(id).innerHTML += text.charAt(i);
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, 40);
+}
+
+// hearts
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
